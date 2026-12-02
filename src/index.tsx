@@ -7,7 +7,7 @@ import { getToken } from './services';
 import { AuthorizationStatus } from './constants';
 import { checkAuthAction } from './store/thunks/user';
 import { requireAuthorization } from './store/slices/user';
-import { BrowserRouter } from 'react-router-dom';
+import { HashRouter } from 'react-router-dom';
 
 const token = getToken();
 if (token) {
@@ -23,9 +23,9 @@ const root = ReactDOM.createRoot(
 root.render(
   <React.StrictMode>
     <Provider store={store}>
-      <BrowserRouter>
+      <HashRouter>
         <App />
-      </BrowserRouter>
+      </HashRouter>
     </Provider>
   </React.StrictMode>
 );
